@@ -1,0 +1,25 @@
+# Visual Studio / build outputs
+.vs/
+[Bb]in/
+[Oo]bj/
+TestResults/
+*.user
+*.suo
+*.cache
+*.log
+
+# Local configuration and database files
+*.local.config
+.env
+.env.*
+!.env.example
+*.mdf
+*.ldf
+*.bak
+*.trn
+
+# Generated release bundles
+artifacts/
+dist/
+
+# Source .rpt, .resx, .Designer.cs and config templates must be tracked.

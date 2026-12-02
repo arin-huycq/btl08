@@ -1,0 +1,9 @@
+* text=auto
+*.md text eol=lf
+*.sql text
+*.cs text
+*.csproj text
+*.sln text
+*.resx text
+*.rpt binary
+*.xlsx binary
