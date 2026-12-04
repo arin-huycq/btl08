@@ -1,0 +1,18 @@
+# Quản lý thi trắc nghiệm · Đề 08
+
+## Chạy phần đăng nhập
+
+1. Kết nối tới SQL Server bằng Windows Authentication. Chạy lần lượt [01_Create_Tables.sql](01_Database/common/01_Create_Tables.sql), [02_StoredProcedures.sql](01_Database/common/02_StoredProcedures.sql) và [03_TestData.sql](01_Database/common/03_TestData.sql). Bộ script tạo CSDL `BTL08_ThiTracNghiem`.
+2. Mặc định ứng dụng kết nối SQL Server tại `localhost`. Nếu dùng instance khác, sửa `Data Source` trong [App.config](02_SourceCode/QLThiTracNghiem/App.config).
+3. Mở [QLThiTracNghiem.slnx](QLThiTracNghiem.slnx) trong Visual Studio có hỗ trợ WinForms và .NET Framework 4.8.1. Build và nhấn F5.
+
+| Tài khoản thử | Mật khẩu | Kết quả |
+|---|---|---|
+| `GV001` | `Demo@123` | Mở màn hình giáo viên |
+| `HS001` | `Demo@123` | Mở khung chọn môn của học sinh lớp 10A1 |
+
+Nhập sai mật khẩu để kiểm tra thông báo trên màn hình đăng nhập. Dùng **Đăng xuất** để trở về và thử tài khoản còn lại.
+
+## Dữ liệu dùng chung
+
+Nhánh chức năng kế thừa bảy bảng của CSDL. Khi thêm tài khoản học sinh, dùng salt ngẫu nhiên 16 byte và PBKDF2-HMAC-SHA256 với 600.000 vòng trên mật khẩu UTF-8 để tạo giá trị 32 byte cho `MatKhauHash`. Ghi salt vào `MatKhauSalt`. Hai tài khoản mẫu đã có sẵn các giá trị này trong script dữ liệu thử.

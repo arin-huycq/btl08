@@ -1,0 +1,34 @@
+<Project ToolsVersion="Current" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition="'$(Configuration)' == ''">Debug</Configuration>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>QLThiTracNghiem</RootNamespace>
+    <AssemblyName>QLThiTracNghiem</AssemblyName>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <DebugSymbols Condition="'$(Configuration)' == 'Debug'">true</DebugSymbols>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Compile Include="Program.cs" />
+    <Compile Include="BLL\NguoiDungBLL.cs" />
+    <Compile Include="GUI\frmLogin.cs" />
+    <Compile Include="GUI\frmMainGiaoVien.cs" />
+    <Compile Include="GUI\frmChonMonThi.cs" />
+    <Compile Include="CustomControl\RoundedPanel.cs" />
+    <Compile Include="GUI\frmLogin.Designer.cs"><DependentUpon>frmLogin.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="GUI\frmLogin.resx"><DependentUpon>frmLogin.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="GUI\frmMainGiaoVien.Designer.cs"><DependentUpon>frmMainGiaoVien.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="GUI\frmMainGiaoVien.resx"><DependentUpon>frmMainGiaoVien.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="GUI\frmChonMonThi.Designer.cs"><DependentUpon>frmChonMonThi.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="GUI\frmChonMonThi.resx"><DependentUpon>frmChonMonThi.cs</DependentUpon></EmbeddedResource>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
+
