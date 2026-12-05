@@ -7,17 +7,39 @@ namespace QLThiTracNghiem.GUI
     public partial class frmMainGiaoVien : Form
     {
         public NguoiDung NguoiDungHienTai { get; }
+        private readonly ucQuanLyHocSinh hocSinh = new ucQuanLyHocSinh { Dock = DockStyle.Fill };
 
         public frmMainGiaoVien(NguoiDung nguoiDung)
         {
             InitializeComponent();
             NguoiDungHienTai = nguoiDung;
+            tpQuanLyHocSinh.Controls.Add(hocSinh);
+            tabMain.SelectedIndexChanged += (sender, e) =>
+            {
+                if (tabMain.SelectedTab == tpQuanLyHocSinh) hocSinh.LoadData();
+            };
         }
 
         private void tsmQuanLyMonHoc_Click(object sender, EventArgs e) => tabMain.SelectedTab = tpQuanLyMonHoc;
         private void tsmQuanLyHS_Click(object sender, EventArgs e) => tabMain.SelectedTab = tpQuanLyHocSinh;
         private void tsmQuanLyCauHoi_Click(object sender, EventArgs e) => tabMain.SelectedTab = tpQuanLyCauHoi;
         private void tsmBaoCao_Click(object sender, EventArgs e) => tabMain.SelectedTab = tpBaoCao;
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (tabMain.SelectedTab == tpQuanLyHocSinh)
+            {
+                switch (keyData)
+                {
+                    case Keys.Control | Keys.N: hocSinh.ThucHienThem(); return true;
+                    case Keys.Control | Keys.S: hocSinh.ThucHienCapNhat(); return true;
+                    case Keys.Control | Keys.D: hocSinh.ThucHienXoa(); return true;
+                    case Keys.Control | Keys.L:
+                    case Keys.F5: hocSinh.ThucHienLamMoi(); return true;
+                }
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
 
         private void tsmDangXuat_Click(object sender, EventArgs e) {
             DialogResult confirm = MessageBox.Show(

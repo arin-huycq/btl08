@@ -21,6 +21,19 @@ namespace QLThiTracNghiem.BLL
 
     internal static class NguoiDungBLL
     {
+        private static byte[] BamMatKhau(string password, byte[] salt)
+        {
+            using (var derive = new Rfc2898DeriveBytes(password, salt, 600000, HashAlgorithmName.SHA256))
+                return derive.GetBytes(32);
+        }
+
+        internal static void TaoMatKhau(string password, out byte[] salt, out byte[] hash)
+        {
+            salt = new byte[16];
+            using (var random = RandomNumberGenerator.Create()) random.GetBytes(salt);
+            hash = BamMatKhau(password, salt);
+        }
+
         public static NguoiDung DangNhap(string taiKhoan, string matKhau)
         {
             var settings = ConfigurationManager.ConnectionStrings["ThiTracNghiem"];
@@ -38,14 +51,11 @@ namespace QLThiTracNghiem.BLL
                     if (!row.Read()) return null;
                     var salt = (byte[])row["MatKhauSalt"];
                     var expected = (byte[])row["MatKhauHash"];
-                    using (var derive = new Rfc2898DeriveBytes(matKhau, salt, 600000, HashAlgorithmName.SHA256))
-                    {
-                        var actual = derive.GetBytes(expected.Length);
-                        int difference = 0;
-                        for (int i = 0; i < expected.Length; i++)
-                            difference |= actual[i] ^ expected[i];
-                        if (difference != 0) return null;
-                    }
+                    var actual = BamMatKhau(matKhau, salt);
+                    int difference = 0;
+                    for (int i = 0; i < expected.Length; i++)
+                        difference |= actual[i] ^ expected[i];
+                    if (difference != 0) return null;
                     return new NguoiDung((string)row["MaNguoiDung"], (string)row["HoTen"], (string)row["VaiTro"]);
                 }
             }
