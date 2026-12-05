@@ -16,6 +16,11 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Compile Include="Program.cs" />
+    <Compile Include="DAL\Database.cs" />
+    <Compile Include="GUI\UIStyleHelper.cs" />
+    <Compile Include="GUI\ucQuanLyMonHoc.cs" />
+    <Compile Include="GUI\ucQuanLyMonHoc.Designer.cs"><DependentUpon>ucQuanLyMonHoc.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="GUI\ucQuanLyMonHoc.resx"><DependentUpon>ucQuanLyMonHoc.cs</DependentUpon></EmbeddedResource>
     <Compile Include="BLL\NguoiDungBLL.cs" />
     <Compile Include="GUI\frmLogin.cs" />
     <Compile Include="GUI\frmMainGiaoVien.cs" />

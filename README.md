@@ -15,4 +15,14 @@ Nhập sai mật khẩu để kiểm tra thông báo trên màn hình đăng nh�
 
 ## Dữ liệu dùng chung
 
+### Chạy riêng chức năng quản lý môn học
+
+Sau ba script chung ở mục đăng nhập, chạy [thủ tục môn học](01_Database/quan-ly-mon-hoc/01_StoredProcedures.sql), rồi [dữ liệu thử môn học](01_Database/quan-ly-mon-hoc/02_TestData.sql). Đăng nhập bằng `GV001` / `Demo@123`, nhấn **Ctrl+1** để mở tab **Quản lý môn học**.
+
+- Tìm theo mã `MH_TOAN` hoặc tên **Toán học**. Chọn môn này và thử xóa để kiểm tra thông báo môn đã có câu hỏi.
+- Môn `MH_TRONG` chưa có câu hỏi hay lượt thi khi khởi tạo, có thể dùng để kiểm tra xóa thành công. Chạy lại script dữ liệu thử để tạo lại môn vừa xóa.
+- Nhập mã mới, tên môn, số câu và thời gian thi. Dùng **Ctrl+N** để thêm và nhập lại cùng mã để thử trường hợp trùng. Chọn dòng trong bảng để sửa bằng **Ctrl+S**, xóa bằng **Ctrl+D**. **Ctrl+L** và **F5** làm mới vùng nhập.
+
+### Mật khẩu tài khoản
+
 Nhánh chức năng kế thừa bảy bảng của CSDL. Khi thêm tài khoản học sinh, dùng salt ngẫu nhiên 16 byte và PBKDF2-HMAC-SHA256 với 600.000 vòng trên mật khẩu UTF-8 để tạo giá trị 32 byte cho `MatKhauHash`. Ghi salt vào `MatKhauSalt`. Hai tài khoản mẫu đã có sẵn các giá trị này trong script dữ liệu thử.
