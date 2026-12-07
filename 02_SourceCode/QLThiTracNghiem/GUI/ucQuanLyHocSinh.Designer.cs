@@ -187,7 +187,7 @@
             this.txtMatKhau.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMatKhau.Location = new System.Drawing.Point(188, 79);
             this.txtMatKhau.Name = "txtMatKhau";
-            this.txtMatKhau.Size = new System.Drawing.Size(100, 25);
+            this.txtMatKhau.Size = new System.Drawing.Size(225, 25);
             this.txtMatKhau.TabIndex = 18;
             // 
             // lblMatKhau
@@ -236,7 +236,7 @@
             this.dtpNgaySinh.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpNgaySinh.Location = new System.Drawing.Point(188, 105);
             this.dtpNgaySinh.Name = "dtpNgaySinh";
-            this.dtpNgaySinh.Size = new System.Drawing.Size(100, 20);
+            this.dtpNgaySinh.Size = new System.Drawing.Size(225, 20);
             this.dtpNgaySinh.TabIndex = 10;
             // 
             // txtHoTen
@@ -245,7 +245,7 @@
             this.txtHoTen.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtHoTen.Location = new System.Drawing.Point(188, 50);
             this.txtHoTen.Name = "txtHoTen";
-            this.txtHoTen.Size = new System.Drawing.Size(100, 25);
+            this.txtHoTen.Size = new System.Drawing.Size(225, 25);
             this.txtHoTen.TabIndex = 9;
             // 
             // txtMaHS
@@ -254,7 +254,7 @@
             this.txtMaHS.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMaHS.Location = new System.Drawing.Point(188, 18);
             this.txtMaHS.Name = "txtMaHS";
-            this.txtMaHS.Size = new System.Drawing.Size(100, 25);
+            this.txtMaHS.Size = new System.Drawing.Size(225, 25);
             this.txtMaHS.TabIndex = 8;
             // 
             // lblLopHoc
