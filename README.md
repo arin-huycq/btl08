@@ -15,4 +15,14 @@ Nhập sai mật khẩu để kiểm tra thông báo trên màn hình đăng nh�
 
 ## Dữ liệu dùng chung
 
+### Chạy riêng nhánh quản lý câu hỏi
+
+Sau ba script chung ở mục đăng nhập, chạy [thủ tục quản lý câu hỏi](01_Database/quan-ly-cau-hoi/01_StoredProcedures.sql) rồi [dữ liệu thử](01_Database/quan-ly-cau-hoi/02_TestData.sql). Đăng nhập bằng `GV001` / `Demo@123` và mở tab **Quản lý câu hỏi** bằng **Ctrl+3**.
+
+Lọc môn **Toán đại số**, tìm “nguyên tố” rồi bấm vào dòng câu hỏi. Bốn phương án lần lượt là 2, 4, 5, 9. Ô A và C phải được đánh dấu. Chuyển bộ lọc sang **Tin học cơ sở** với cùng từ khóa để kiểm tra danh sách rỗng.
+
+Để thử ghi dữ liệu, làm mới bằng **F5**, tạo một câu riêng với bốn phương án và đánh dấu hai đáp án đúng. Dùng **Ctrl+N** để thêm. Chọn lại dòng để xem đáp án, đổi dấu chọn rồi bấm **Ctrl+S**. Mở lại để đối chiếu và dùng **Ctrl+D** để xóa câu thử.
+
+### Mật khẩu tài khoản
+
 Nhánh chức năng kế thừa bảy bảng của CSDL. Khi thêm tài khoản học sinh, dùng salt ngẫu nhiên 16 byte và PBKDF2-HMAC-SHA256 với 600.000 vòng trên mật khẩu UTF-8 để tạo giá trị 32 byte cho `MatKhauHash`. Ghi salt vào `MatKhauSalt`. Hai tài khoản mẫu đã có sẵn các giá trị này trong script dữ liệu thử.
