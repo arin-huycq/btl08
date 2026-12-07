@@ -7,10 +7,12 @@ namespace QLThiTracNghiem.GUI
     public partial class frmMainGiaoVien : Form
     {
         public NguoiDung NguoiDungHienTai { get; }
+        private readonly ucQuanLyCauHoi cauHoi = new ucQuanLyCauHoi { Dock = DockStyle.Fill };
 
         public frmMainGiaoVien(NguoiDung nguoiDung)
         {
             InitializeComponent();
+            tpQuanLyCauHoi.Controls.Add(cauHoi);
             NguoiDungHienTai = nguoiDung;
         }
 
@@ -18,6 +20,22 @@ namespace QLThiTracNghiem.GUI
         private void tsmQuanLyHS_Click(object sender, EventArgs e) => tabMain.SelectedTab = tpQuanLyHocSinh;
         private void tsmQuanLyCauHoi_Click(object sender, EventArgs e) => tabMain.SelectedTab = tpQuanLyCauHoi;
         private void tsmBaoCao_Click(object sender, EventArgs e) => tabMain.SelectedTab = tpBaoCao;
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (tabMain.SelectedTab == tpQuanLyCauHoi)
+            {
+                switch (keyData)
+                {
+                    case Keys.Control | Keys.N: cauHoi.ThucHienThem(); return true;
+                    case Keys.Control | Keys.S: cauHoi.ThucHienCapNhat(); return true;
+                    case Keys.Control | Keys.D: cauHoi.ThucHienXoa(); return true;
+                    case Keys.Control | Keys.L:
+                    case Keys.F5: cauHoi.ThucHienLamMoi(); return true;
+                }
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
 
         private void tsmDangXuat_Click(object sender, EventArgs e) {
             DialogResult confirm = MessageBox.Show(
