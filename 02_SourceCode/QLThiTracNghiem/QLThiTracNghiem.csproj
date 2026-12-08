@@ -8,6 +8,7 @@
     <OutputPath>bin\$(Configuration)\</OutputPath>
     <DebugSymbols Condition="'$(Configuration)' == 'Debug'">true</DebugSymbols>
     <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+    <ProjectGuid>{8141CE05-0C1E-E25D-7A66-604DE3A398A1}</ProjectGuid>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
@@ -17,18 +18,37 @@
     <Reference Include="System.Windows.Forms" />
     <Compile Include="Program.cs" />
     <Compile Include="BLL\NguoiDungBLL.cs" />
-    <Compile Include="GUI\frmLogin.cs" />
-    <Compile Include="GUI\frmMainGiaoVien.cs" />
-    <Compile Include="GUI\frmChonMonThi.cs" />
-    <Compile Include="CustomControl\RoundedPanel.cs" />
-    <Compile Include="GUI\frmLogin.Designer.cs"><DependentUpon>frmLogin.cs</DependentUpon></Compile>
-    <EmbeddedResource Include="GUI\frmLogin.resx"><DependentUpon>frmLogin.cs</DependentUpon></EmbeddedResource>
-    <Compile Include="GUI\frmMainGiaoVien.Designer.cs"><DependentUpon>frmMainGiaoVien.cs</DependentUpon></Compile>
-    <EmbeddedResource Include="GUI\frmMainGiaoVien.resx"><DependentUpon>frmMainGiaoVien.cs</DependentUpon></EmbeddedResource>
-    <Compile Include="GUI\frmChonMonThi.Designer.cs"><DependentUpon>frmChonMonThi.cs</DependentUpon></Compile>
-    <EmbeddedResource Include="GUI\frmChonMonThi.resx"><DependentUpon>frmChonMonThi.cs</DependentUpon></EmbeddedResource>
+    <Compile Include="GUI\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmMainGiaoVien.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\frmChonMonThi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CustomControl\RoundedPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="GUI\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="GUI\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="GUI\frmMainGiaoVien.Designer.cs">
+      <DependentUpon>frmMainGiaoVien.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="GUI\frmMainGiaoVien.resx">
+      <DependentUpon>frmMainGiaoVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="GUI\frmChonMonThi.Designer.cs">
+      <DependentUpon>frmChonMonThi.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="GUI\frmChonMonThi.resx">
+      <DependentUpon>frmChonMonThi.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="App.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
-
