@@ -11,6 +11,7 @@ namespace QLThiTracNghiem.GUI
         public frmMainGiaoVien(NguoiDung nguoiDung)
         {
             InitializeComponent();
+            tpBaoCao.Controls.Add(new ucBaoCao { Dock = DockStyle.Fill });
             NguoiDungHienTai = nguoiDung;
         }
 
@@ -55,3 +56,4 @@ namespace QLThiTracNghiem.GUI
 
     }
 }
+
