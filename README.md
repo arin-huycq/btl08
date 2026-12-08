@@ -15,4 +15,12 @@ Nhập sai mật khẩu để kiểm tra thông báo trên màn hình đăng nh�
 
 ## Dữ liệu dùng chung
 
+### Chạy riêng nhánh làm bài thi
+
+Chạy ba script chung theo thứ tự ở trên, sau đó chạy [thủ tục thi](01_Database/lam-bai-thi/01_StoredProcedures.sql) và [dữ liệu mẫu](01_Database/lam-bai-thi/02_TestData.sql). Đăng nhập bằng `HS001` / `Demo@123`. Chọn **Số học thực hành**, vào phòng thi rồi bấm **Bắt đầu làm bài** để chạy đồng hồ.
+
+Mỗi lần chạy, script dữ liệu mẫu xóa toàn bộ lịch sử thi, đáp án, câu hỏi và môn học trong CSDL thử `BTL08_ThiTracNghiem`. Thao tác này cũng xóa dữ liệu thi do các nhánh khác tạo trong cùng CSDL. Các lớp và tài khoản đăng nhập được giữ lại. Script tạo lại đúng hai môn **Số học thực hành** và **Tin học cơ bản**, mỗi môn có 12 câu hỏi với bốn phương án mỗi câu. Một lượt thi lấy ngẫu nhiên 10 câu trong 15 phút. Mỗi câu đúng trọn bộ đáp án được 1 điểm.
+
+### Mật khẩu tài khoản
+
 Nhánh chức năng kế thừa bảy bảng của CSDL. Khi thêm tài khoản học sinh, dùng salt ngẫu nhiên 16 byte và PBKDF2-HMAC-SHA256 với 600.000 vòng trên mật khẩu UTF-8 để tạo giá trị 32 byte cho `MatKhauHash`. Ghi salt vào `MatKhauSalt`. Hai tài khoản mẫu đã có sẵn các giá trị này trong script dữ liệu thử.

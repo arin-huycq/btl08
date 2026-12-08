@@ -16,7 +16,6 @@ namespace QLThiTracNghiem.GUI
             InitializeComponent();
             NguoiDungHienTai = nguoiDung;
             lblXinChao.Text = $"Xin chào: {nguoiDung.HoTen} (Mã HS: {nguoiDung.MaNguoiDung})";
-            btnVaoThi.Enabled = false;
             cboMonHoc.DisplayMember = "TenMonHoc";
             cboMonHoc.ValueMember = "MaMonHoc";
             cboMonHoc.SelectedIndexChanged += (sender, e) => CapNhatThongTinMonHoc();
@@ -61,6 +60,20 @@ namespace QLThiTracNghiem.GUI
 
             lblSoCauHoi.Text = $"• Số lượng câu hỏi: {mon["SoCauHoi"]} câu (Ngẫu nhiên từ ngân hàng đề)";
             lblThoiGian.Text = $"• Thời gian làm bài: {mon["ThoiGianPhut"]} phút";
+        }
+
+        private void btnVaoThi_Click(object sender, EventArgs e)
+        {
+            var mon = cboMonHoc.SelectedItem as DataRowView;
+            if (mon == null || (int)mon["SoCauHoi"] <= 0 || (int)mon["ThoiGianPhut"] <= 0)
+            {
+                MessageBox.Show(this, "Vui lòng chọn môn đã cấu hình số câu hỏi và thời gian thi.",
+                    "Chưa thể vào thi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            using (var form = new frmLamBaiThi(NguoiDungHienTai.MaNguoiDung, NguoiDungHienTai.HoTen,
+                (string)mon["MaMonHoc"], (string)mon["TenMonHoc"], (int)mon["SoCauHoi"], (int)mon["ThoiGianPhut"]))
+                form.ShowDialog(this);
         }
 
         private void btnDangXuat_Click(object sender, EventArgs e) {
