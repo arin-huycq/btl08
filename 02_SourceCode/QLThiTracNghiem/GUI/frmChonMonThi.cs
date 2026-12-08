@@ -1,4 +1,7 @@
 using System;
+using System.Configuration;
+using System.Data;
+using System.Data.SqlClient;
 using System.Windows.Forms;
 using QLThiTracNghiem.BLL;
 
@@ -14,6 +17,50 @@ namespace QLThiTracNghiem.GUI
             NguoiDungHienTai = nguoiDung;
             lblXinChao.Text = $"Xin chào: {nguoiDung.HoTen} (Mã HS: {nguoiDung.MaNguoiDung})";
             btnVaoThi.Enabled = false;
+            cboMonHoc.DisplayMember = "TenMonHoc";
+            cboMonHoc.ValueMember = "MaMonHoc";
+            cboMonHoc.SelectedIndexChanged += (sender, e) => CapNhatThongTinMonHoc();
+            Load += frmChonMonThi_Load;
+        }
+
+        private void frmChonMonThi_Load(object sender, EventArgs e)
+        {
+            try
+            {
+                var settings = ConfigurationManager.ConnectionStrings["ThiTracNghiem"];
+                if (settings == null)
+                    throw new ConfigurationErrorsException("Thiếu cấu hình kết nối ThiTracNghiem.");
+
+                using (var connection = new SqlConnection(settings.ConnectionString))
+                using (var command = new SqlCommand("dbo.sp_LayDanhSachMonHoc", connection))
+                using (var adapter = new SqlDataAdapter(command))
+                {
+                    command.CommandType = CommandType.StoredProcedure;
+                    var monHoc = new DataTable();
+                    adapter.Fill(monHoc);
+                    cboMonHoc.DataSource = monHoc;
+                    CapNhatThongTinMonHoc();
+                }
+            }
+            catch (Exception ex) when (ex is SqlException || ex is ConfigurationErrorsException)
+            {
+                MessageBox.Show(this, "Lỗi tải danh sách môn thi: " + ex.Message,
+                    "Lỗi kết nối", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void CapNhatThongTinMonHoc()
+        {
+            var mon = cboMonHoc.SelectedItem as DataRowView;
+            if (mon == null)
+            {
+                lblSoCauHoi.Text = "Chưa có môn thi.";
+                lblThoiGian.Text = "";
+                return;
+            }
+
+            lblSoCauHoi.Text = $"• Số lượng câu hỏi: {mon["SoCauHoi"]} câu (Ngẫu nhiên từ ngân hàng đề)";
+            lblThoiGian.Text = $"• Thời gian làm bài: {mon["ThoiGianPhut"]} phút";
         }
 
         private void btnDangXuat_Click(object sender, EventArgs e) {
