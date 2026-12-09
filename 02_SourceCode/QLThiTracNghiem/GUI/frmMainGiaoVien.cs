@@ -8,6 +8,7 @@ namespace QLThiTracNghiem.GUI
     {
         public NguoiDung NguoiDungHienTai { get; }
         private readonly ucQuanLyHocSinh hocSinh = new ucQuanLyHocSinh { Dock = DockStyle.Fill };
+        private readonly ucQuanLyMonHoc monHoc = new ucQuanLyMonHoc { Dock = DockStyle.Fill };
 
         public frmMainGiaoVien(NguoiDung nguoiDung)
         {
@@ -39,11 +40,6 @@ namespace QLThiTracNghiem.GUI
                     case Keys.F5: hocSinh.ThucHienLamMoi(); return true;
                 }
             }
-            return base.ProcessCmdKey(ref msg, keyData);
-        }
-
-        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
-        {
             if (tabMain.SelectedTab == tpQuanLyMonHoc)
             {
                 switch (keyData)
