@@ -9,11 +9,13 @@ namespace QLThiTracNghiem.GUI
         public NguoiDung NguoiDungHienTai { get; }
         private readonly ucQuanLyHocSinh hocSinh = new ucQuanLyHocSinh { Dock = DockStyle.Fill };
         private readonly ucQuanLyMonHoc monHoc = new ucQuanLyMonHoc { Dock = DockStyle.Fill };
+        private readonly ucQuanLyCauHoi cauHoi = new ucQuanLyCauHoi { Dock = DockStyle.Fill };
 
         public frmMainGiaoVien(NguoiDung nguoiDung)
         {
             InitializeComponent();
             tpQuanLyMonHoc.Controls.Add(monHoc);
+            tpQuanLyCauHoi.Controls.Add(cauHoi);
             NguoiDungHienTai = nguoiDung;
             tpQuanLyHocSinh.Controls.Add(hocSinh);
             tabMain.SelectedIndexChanged += (sender, e) =>
@@ -49,6 +51,15 @@ namespace QLThiTracNghiem.GUI
                     case Keys.Control | Keys.D: monHoc.ThucHienXoa(); return true;
                     case Keys.Control | Keys.L:
                     case Keys.F5: monHoc.ThucHienLamMoi(); return true;
+            if (tabMain.SelectedTab == tpQuanLyCauHoi)
+            {
+                switch (keyData)
+                {
+                    case Keys.Control | Keys.N: cauHoi.ThucHienThem(); return true;
+                    case Keys.Control | Keys.S: cauHoi.ThucHienCapNhat(); return true;
+                    case Keys.Control | Keys.D: cauHoi.ThucHienXoa(); return true;
+                    case Keys.Control | Keys.L:
+                    case Keys.F5: cauHoi.ThucHienLamMoi(); return true;
                 }
             }
             return base.ProcessCmdKey(ref msg, keyData);

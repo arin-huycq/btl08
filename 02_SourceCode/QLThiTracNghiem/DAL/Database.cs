@@ -23,10 +23,9 @@ namespace QLThiTracNghiem.DAL
 
                     using (var da = new SqlDataAdapter(cmd))
                     {
-                        DataTable dt = new DataTable();
-                        da.Fill(dt);
-                        return dt;
-                    }
+                    DataTable dt = new DataTable();
+                    da.Fill(dt);
+                    return dt;
                 }
             }
         }

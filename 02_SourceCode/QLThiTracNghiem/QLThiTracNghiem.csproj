@@ -39,6 +39,17 @@
     <EmbeddedResource Include="GUI\ucQuanLyMonHoc.resx">
       <DependentUpon>ucQuanLyMonHoc.cs</DependentUpon>
     </EmbeddedResource>
+    <Compile Include="DAL\Database.cs" />
+    <Compile Include="GUI\UIStyleHelper.cs" />
+    <Compile Include="GUI\ucQuanLyCauHoi.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ucQuanLyCauHoi.Designer.cs">
+      <DependentUpon>ucQuanLyCauHoi.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="GUI\ucQuanLyCauHoi.resx">
+      <DependentUpon>ucQuanLyCauHoi.cs</DependentUpon>
+    </EmbeddedResource>
     <Compile Include="BLL\NguoiDungBLL.cs" />
     <Compile Include="GUI\frmLogin.cs">
       <SubType>Form</SubType>

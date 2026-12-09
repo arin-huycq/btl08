@@ -15,6 +15,16 @@ Nhập sai mật khẩu để kiểm tra thông báo trên màn hình đăng nh�
 
 ## Dữ liệu dùng chung
 
+### Chạy riêng nhánh quản lý câu hỏi
+
+Sau ba script chung ở mục đăng nhập, chạy [thủ tục quản lý câu hỏi](01_Database/quan-ly-cau-hoi/01_StoredProcedures.sql) rồi [dữ liệu thử](01_Database/quan-ly-cau-hoi/02_TestData.sql). Đăng nhập bằng `GV001` / `Demo@123` và mở tab **Quản lý câu hỏi** bằng **Ctrl+3**.
+
+Lọc môn **Toán đại số**, tìm “nguyên tố” rồi bấm vào dòng câu hỏi. Bốn phương án lần lượt là 2, 4, 5, 9. Ô A và C phải được đánh dấu. Chuyển bộ lọc sang **Tin học cơ sở** với cùng từ khóa để kiểm tra danh sách rỗng.
+
+Để thử ghi dữ liệu, làm mới bằng **F5**, tạo một câu riêng với bốn phương án và đánh dấu hai đáp án đúng. Dùng **Ctrl+N** để thêm. Chọn lại dòng để xem đáp án, đổi dấu chọn rồi bấm **Ctrl+S**. Mở lại để đối chiếu và dùng **Ctrl+D** để xóa câu thử.
+
+### Mật khẩu tài khoản
+
 ### Chạy riêng nhánh quản lý học sinh
 
 Sau ba script chung ở mục đăng nhập, chạy lần lượt [thủ tục quản lý học sinh](01_Database/quan-ly-hoc-sinh/01_StoredProcedures.sql) và [dữ liệu thử học sinh](01_Database/quan-ly-hoc-sinh/02_TestData.sql) trên cùng SQL Server. Có thể chạy lại script dữ liệu để bổ sung bản ghi mẫu còn thiếu.
