@@ -16,6 +16,7 @@ namespace QLThiTracNghiem.GUI
             InitializeComponent();
             tpQuanLyMonHoc.Controls.Add(monHoc);
             tpQuanLyCauHoi.Controls.Add(cauHoi);
+            tpBaoCao.Controls.Add(new ucBaoCao { Dock = DockStyle.Fill });
             NguoiDungHienTai = nguoiDung;
             tpQuanLyHocSinh.Controls.Add(hocSinh);
             tabMain.SelectedIndexChanged += (sender, e) =>
@@ -101,3 +102,4 @@ namespace QLThiTracNghiem.GUI
 
     }
 }
+
