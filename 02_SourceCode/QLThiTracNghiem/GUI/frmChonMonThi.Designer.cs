@@ -109,6 +109,7 @@ namespace QLThiTracNghiem.GUI
             this.btnVaoThi.TabIndex = 8;
             this.btnVaoThi.Text = "Vào làm bài thi";
             this.btnVaoThi.UseVisualStyleBackColor = false;
+            this.btnVaoThi.Click += new System.EventHandler(this.btnVaoThi_Click);
             // 
             // cboMonHoc
             // 

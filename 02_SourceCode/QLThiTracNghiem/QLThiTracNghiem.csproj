@@ -104,6 +104,14 @@
     <EmbeddedResource Include="GUI\ucQuanLyCauHoi.resx">
       <DependentUpon>ucQuanLyCauHoi.cs</DependentUpon>
     </EmbeddedResource>
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Xml" />
+    <Compile Include="BLL\DeThiBLL.cs" />
+    <Compile Include="DTO\CauHoiThiModel.cs" />
+    <Compile Include="DTO\DapAnModel.cs" />
+    <Compile Include="GUI\frmLamBaiThi.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="GUI\frmLamBaiThi.Designer.cs"><DependentUpon>frmLamBaiThi.cs</DependentUpon></Compile>
+    <EmbeddedResource Include="GUI\frmLamBaiThi.resx"><DependentUpon>frmLamBaiThi.cs</DependentUpon></EmbeddedResource>
     <Compile Include="BLL\NguoiDungBLL.cs" />
     <Compile Include="GUI\frmLogin.cs">
       <SubType>Form</SubType>

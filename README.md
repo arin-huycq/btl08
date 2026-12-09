@@ -1,5 +1,21 @@
 # Quản lý thi trắc nghiệm · Đề 08
 
+## Chạy bộ dữ liệu tích hợp trên nhánh dev
+
+Từ thư mục gốc của repo, chạy lệnh sau trên instance SQL Server dùng để thử. **Mỗi lần chạy sẽ thay toàn bộ dữ liệu trong bảy bảng của `BTL08_ThiTracNghiem`, kể cả tài khoản và lịch sử thi.**
+
+```powershell
+sqlcmd -S localhost -E -C -b -f 65001 -i 01_Database/dev/01_SetupDev.sql
+```
+
+[Script cài đặt dev](01_Database/dev/01_SetupDev.sql) tạo lược đồ, cài thủ tục cho đăng nhập và năm chức năng, rồi nạp [dữ liệu tích hợp](01_Database/dev/02_TestData.sql). Bỏ qua các bộ dữ liệu riêng của từng nhánh khi chạy dev. Sau lần cài đầu, có thể mở riêng `01_Database/dev/02_TestData.sql` trong SSMS để đưa dữ liệu về trạng thái mẫu.
+
+| Phần cần thử | Dữ liệu và kết quả dự kiến ngay sau khi nạp |
+|---|---|
+| Đăng nhập và quản lý học sinh | Giáo viên `GV001`, học sinh `HS001` đến `HS006`, cùng mật khẩu `Demo@123`. Ba lớp `10A1`, `10A2`, `10A3` có hai học sinh mỗi lớp. `HS006` chưa thi, có thể dùng để thử xóa. |
+| Môn học, câu hỏi và làm bài | Toán học (`TOAN`), Vật lý (`LY`), Tin học (`TIN`). Mỗi môn có 45 câu, mỗi câu có bốn phương án. Khi học sinh vào thi, ứng dụng sinh đề ngẫu nhiên 40 câu trong 45 phút. |
+| Báo cáo thống kê | Có sáu lượt thi kèm chi tiết đáp án. Lọc lớp `10A1` và môn `TOAN` sẽ thấy `HS001` đạt 8 điểm và `HS002` đạt 4 điểm, trung bình 6 điểm. |
+
 ## Chạy phần đăng nhập
 
 1. Kết nối tới SQL Server bằng Windows Authentication. Chạy lần lượt [01_Create_Tables.sql](01_Database/common/01_Create_Tables.sql), [02_StoredProcedures.sql](01_Database/common/02_StoredProcedures.sql) và [03_TestData.sql](01_Database/common/03_TestData.sql). Bộ script tạo CSDL `BTL08_ThiTracNghiem`.
@@ -57,6 +73,14 @@ Sau ba script chung ở mục đăng nhập, chạy [thủ tục báo cáo](01_D
 | Cùng lớp và môn, chọn theo học sinh, nhập `BC_HS01` | Một lượt thi đạt 8 điểm, tỷ lệ đạt 100%. |
 | Lớp báo cáo B, Tin học (báo cáo) | Một lượt thi đạt 5 điểm, tỷ lệ đạt 100%. |
 | Lớp báo cáo B, Toán (báo cáo) | Danh sách rỗng, tổng lượt thi bằng 0. Khi in, ứng dụng thông báo không có dữ liệu. |
+
+### Mật khẩu tài khoản
+
+### Chạy riêng nhánh làm bài thi
+
+Chạy ba script chung theo thứ tự ở trên, sau đó chạy [thủ tục thi](01_Database/lam-bai-thi/01_StoredProcedures.sql) và [dữ liệu mẫu](01_Database/lam-bai-thi/02_TestData.sql). Đăng nhập bằng `HS001` / `Demo@123`. Chọn **Số học thực hành**, vào phòng thi rồi bấm **Bắt đầu làm bài** để chạy đồng hồ.
+
+Mỗi lần chạy, script dữ liệu mẫu xóa toàn bộ lịch sử thi, đáp án, câu hỏi và môn học trong CSDL thử `BTL08_ThiTracNghiem`. Thao tác này cũng xóa dữ liệu thi do các nhánh khác tạo trong cùng CSDL. Các lớp và tài khoản đăng nhập được giữ lại. Script tạo lại đúng hai môn **Số học thực hành** và **Tin học cơ bản**, mỗi môn có 12 câu hỏi với bốn phương án mỗi câu. Một lượt thi lấy ngẫu nhiên 10 câu trong 15 phút. Mỗi câu đúng trọn bộ đáp án được 1 điểm.
 
 ### Mật khẩu tài khoản
 
