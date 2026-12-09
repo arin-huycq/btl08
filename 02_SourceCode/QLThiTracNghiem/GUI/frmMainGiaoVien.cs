@@ -1,6 +1,6 @@
+using QLThiTracNghiem.BLL;
 using System;
 using System.Windows.Forms;
-using QLThiTracNghiem.BLL;
 
 namespace QLThiTracNghiem.GUI
 {
@@ -11,8 +11,7 @@ namespace QLThiTracNghiem.GUI
         private readonly ucQuanLyMonHoc monHoc = new ucQuanLyMonHoc { Dock = DockStyle.Fill };
         private readonly ucQuanLyCauHoi cauHoi = new ucQuanLyCauHoi { Dock = DockStyle.Fill };
 
-        public frmMainGiaoVien(NguoiDung nguoiDung)
-        {
+        public frmMainGiaoVien(NguoiDung nguoiDung) {
             InitializeComponent();
             tpQuanLyMonHoc.Controls.Add(monHoc);
             tpQuanLyCauHoi.Controls.Add(cauHoi);
@@ -30,8 +29,7 @@ namespace QLThiTracNghiem.GUI
         private void tsmQuanLyCauHoi_Click(object sender, EventArgs e) => tabMain.SelectedTab = tpQuanLyCauHoi;
         private void tsmBaoCao_Click(object sender, EventArgs e) => tabMain.SelectedTab = tpBaoCao;
 
-        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
-        {
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData) {
             if (tabMain.SelectedTab == tpQuanLyHocSinh)
             {
                 switch (keyData)
@@ -51,7 +49,13 @@ namespace QLThiTracNghiem.GUI
                     case Keys.Control | Keys.S: monHoc.ThucHienCapNhat(); return true;
                     case Keys.Control | Keys.D: monHoc.ThucHienXoa(); return true;
                     case Keys.Control | Keys.L:
-                    case Keys.F5: monHoc.ThucHienLamMoi(); return true;
+                    case Keys.F5:
+                        monHoc.ThucHienLamMoi(); return true;
+
+
+                }
+            }
+
             if (tabMain.SelectedTab == tpQuanLyCauHoi)
             {
                 switch (keyData)
@@ -63,6 +67,7 @@ namespace QLThiTracNghiem.GUI
                     case Keys.F5: cauHoi.ThucHienLamMoi(); return true;
                 }
             }
+
             return base.ProcessCmdKey(ref msg, keyData);
         }
 
