@@ -15,6 +15,16 @@ Nhập sai mật khẩu để kiểm tra thông báo trên màn hình đăng nh�
 
 ## Dữ liệu dùng chung
 
+### Chạy riêng nhánh quản lý học sinh
+
+Sau ba script chung ở mục đăng nhập, chạy lần lượt [thủ tục quản lý học sinh](01_Database/quan-ly-hoc-sinh/01_StoredProcedures.sql) và [dữ liệu thử học sinh](01_Database/quan-ly-hoc-sinh/02_TestData.sql) trên cùng SQL Server. Có thể chạy lại script dữ liệu để bổ sung bản ghi mẫu còn thiếu.
+
+Đăng nhập bằng `GV001` / `Demo@123`, chọn **Menu → Chức năng → Quản lý học sinh** hoặc nhấn **Ctrl+2**. Tìm `HS102`, lọc lớp `10A2` để thấy Trần Thu Hà, rồi đổi sang `10A1` để kiểm tra danh sách rỗng. Học sinh mẫu `HS101` thuộc lớp `10A1`. Cả hai học sinh đều chưa có bài thi khi khởi tạo dữ liệu mới.
+
+Nhập một mã mới rồi nhấn **Ctrl+N** để thêm. Thử thêm lại cùng mã để kiểm tra thông báo trùng. Bấm vào dòng học sinh để sửa họ tên hoặc lớp và nhấn **Ctrl+S**. Để trống ô mật khẩu khi muốn giữ mật khẩu hiện tại. **Ctrl+D** yêu cầu xác nhận trước khi xóa. **Ctrl+L** hoặc **F5** làm mới vùng nhập liệu.
+
+### Mật khẩu tài khoản
+
 ### Chạy riêng chức năng quản lý môn học
 
 Sau ba script chung ở mục đăng nhập, chạy [thủ tục môn học](01_Database/quan-ly-mon-hoc/01_StoredProcedures.sql), rồi [dữ liệu thử môn học](01_Database/quan-ly-mon-hoc/02_TestData.sql). Đăng nhập bằng `GV001` / `Demo@123`, nhấn **Ctrl+1** để mở tab **Quản lý môn học**.

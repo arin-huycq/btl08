@@ -19,6 +19,17 @@
     <Compile Include="Program.cs" />
     <Compile Include="DAL\Database.cs" />
     <Compile Include="GUI\UIStyleHelper.cs" />
+    <Compile Include="GUI\ucQuanLyHocSinh.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="GUI\ucQuanLyHocSinh.Designer.cs">
+      <DependentUpon>ucQuanLyHocSinh.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="GUI\ucQuanLyHocSinh.resx">
+      <DependentUpon>ucQuanLyHocSinh.cs</DependentUpon>
+    </EmbeddedResource>
+    <Compile Include="DAL\Database.cs" />
+    <Compile Include="GUI\UIStyleHelper.cs" />
     <Compile Include="GUI\ucQuanLyMonHoc.cs">
       <SubType>UserControl</SubType>
     </Compile>
