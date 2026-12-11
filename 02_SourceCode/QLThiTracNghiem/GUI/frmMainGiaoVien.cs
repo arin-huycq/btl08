@@ -10,7 +10,7 @@ namespace QLThiTracNghiem.GUI
         private readonly ucQuanLyHocSinh hocSinh = new ucQuanLyHocSinh { Dock = DockStyle.Fill };
         private readonly ucQuanLyMonHoc monHoc = new ucQuanLyMonHoc { Dock = DockStyle.Fill };
         private readonly ucQuanLyCauHoi cauHoi = new ucQuanLyCauHoi { Dock = DockStyle.Fill };
-        private readonly ucQuanLyCauHoi baoCao = new ucBaoCao { Dock = DockStyle.Fill };
+        private readonly ucBaoCao baoCao = new ucBaoCao { Dock = DockStyle.Fill };
 
         public frmMainGiaoVien(NguoiDung nguoiDung) {
             InitializeComponent();
