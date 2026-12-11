@@ -33,7 +33,6 @@ namespace QLThiTracNghiem.GUI
             UIStyleHelper.DinhDangGridHienDai(dgvCauHoi);
             UIStyleHelper.DinhDangBo4Nut(btnThemCH, btnSuaCH, btnXoaCH, btnLamMoiCH);
 
-            LoadData();
         }
 
         #endregion
@@ -47,13 +46,17 @@ namespace QLThiTracNghiem.GUI
         }
 
         private void TaiDanhSachMonHoc() {
+            cboLocMonHoc.SelectedIndexChanged -= cboLocMonHoc_SelectedIndexChanged;
             try
             {
                 DataTable dtMon = Database.ExecuteQuery("sp_LayDanhSachMonHoc");
 
-                cboMonHoc.DataSource = dtMon;
+                string monDangSoan = cboMonHoc.SelectedValue as string;
+                string monDangLoc = cboLocMonHoc.SelectedValue as string ?? "ALL";
                 cboMonHoc.DisplayMember = "TenMonHoc";
                 cboMonHoc.ValueMember = "MaMonHoc";
+                cboMonHoc.DataSource = dtMon;
+                if (monDangSoan != null) cboMonHoc.SelectedValue = monDangSoan;
 
                 DataTable dtLoc = dtMon.Copy();
                 DataRow dr = dtLoc.NewRow();
@@ -61,13 +64,19 @@ namespace QLThiTracNghiem.GUI
                 dr["TenMonHoc"] = "-- Tất cả các môn --";
                 dtLoc.Rows.InsertAt(dr, 0);
 
-                cboLocMonHoc.DataSource = dtLoc;
                 cboLocMonHoc.DisplayMember = "TenMonHoc";
                 cboLocMonHoc.ValueMember = "MaMonHoc";
+                cboLocMonHoc.DataSource = dtLoc;
+                cboLocMonHoc.SelectedValue = monDangLoc;
+                if (cboLocMonHoc.SelectedIndex < 0) cboLocMonHoc.SelectedIndex = 0;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Lỗi tải danh sách môn học: " + ex.Message, "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                cboLocMonHoc.SelectedIndexChanged += cboLocMonHoc_SelectedIndexChanged;
             }
         }
 

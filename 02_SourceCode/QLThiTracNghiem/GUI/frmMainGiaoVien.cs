@@ -10,17 +10,21 @@ namespace QLThiTracNghiem.GUI
         private readonly ucQuanLyHocSinh hocSinh = new ucQuanLyHocSinh { Dock = DockStyle.Fill };
         private readonly ucQuanLyMonHoc monHoc = new ucQuanLyMonHoc { Dock = DockStyle.Fill };
         private readonly ucQuanLyCauHoi cauHoi = new ucQuanLyCauHoi { Dock = DockStyle.Fill };
+        private readonly ucQuanLyCauHoi baoCao = new ucBaoCao { Dock = DockStyle.Fill };
 
         public frmMainGiaoVien(NguoiDung nguoiDung) {
             InitializeComponent();
-            tpQuanLyMonHoc.Controls.Add(monHoc);
-            tpQuanLyCauHoi.Controls.Add(cauHoi);
-            tpBaoCao.Controls.Add(new ucBaoCao { Dock = DockStyle.Fill });
             NguoiDungHienTai = nguoiDung;
+            tpQuanLyMonHoc.Controls.Add(monHoc);
             tpQuanLyHocSinh.Controls.Add(hocSinh);
+            tpQuanLyCauHoi.Controls.Add(cauHoi);
+            tpBaoCao.Controls.Add(baoCao);
             tabMain.SelectedIndexChanged += (sender, e) =>
             {
                 if (tabMain.SelectedTab == tpQuanLyHocSinh) hocSinh.LoadData();
+                else if (tabMain.SelectedTab == tpQuanLyMonHoc) monHoc.LoadData();
+                else if (tabMain.SelectedTab == tpQuanLyCauHoi) cauHoi.LoadData();
+                else if (tabMain.SelectedTab == tpBaoCao) baoCao.LoadData();
             };
         }
 
