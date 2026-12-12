@@ -14,7 +14,7 @@ BEGIN TRY
     DELETE FROM dbo.MonHoc;
     delete from dbo.Monhoc;
     INSERT dbo.MonHoc (MaMonHoc, TenMonHoc, SoCauHoi, ThoiGianPhut)
-    VALUES ('TOAN',N'Toán học',40,45), ('LY',N'Vật lý',40,45), ('TIN',N'Tin học',40,45);
+    VALUES ('TOAN',N'Toán học',40,45), ('LY',N'Vật lý',40,45), ('TIN',N'Tin học',40,45),('MH_TEST',N'Test Môn học',40,45);
 
     -- Bit 1, 2, 4, 8 lần lượt chỉ đáp án A, B, C, D đúng.
     DECLARE @NganHang TABLE (
